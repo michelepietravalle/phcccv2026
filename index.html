@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PHCCCV2026 // Alta Tensione CTF</title>
+  <meta name="ctf-bonus-fragment" content="PHCCCV{favicon_css_meta_">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+  <!-- LEVEL 1 FLAG: PHCCCV{view_source_is_not_a_crime} -->
+</head>
+<body>
+<div class="noise"></div>
+<main class="terminal">
+  <header class="topbar">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="path">root@phcccv2026:/srv/www/x0r/phcccv# ./ctf --scoreboard=true</div>
+    <div class="status">HV: ARMED</div>
+  </header>
+
+  <section class="hero">
+<pre class="ascii">
+██████╗ ██╗  ██╗ ██████╗ ██████╗ ██████╗██╗   ██╗██████╗  ██████╗ ██████╗ 
+██╔══██╗██║  ██║██╔════╝██╔════╝██╔════╝██║   ██║╚════██╗██╔═████╗╚════██╗
+██████╔╝███████║██║     ██║     ██║     ██║   ██║ █████╔╝██║██╔██║ █████╔╝
+██╔═══╝ ██╔══██║██║     ██║     ██║     ╚██╗ ██╔╝██╔═══╝ ████╔╝██║██╔═══╝ 
+██║     ██║  ██║╚██████╗╚██████╗╚██████╗ ╚████╔╝ ███████╗╚██████╔╝███████╗
+╚═╝     ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚═════╝  ╚═══╝  ╚══════╝ ╚═════╝ ╚══════╝
+</pre>
+    <h1>ALTA TENSIONE CTF</h1>
+    <p class="subtitle">Hacker mind. High voltage. Good food. Scoreboard vera, ego fragile.</p>
+    <div class="facts">
+      <span>📅 1 maggio</span><span>📍 45.4938, 12.2595</span><span>⚡ Tesla coil vibes</span><span>🍕 food mode: on</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Login player</h2>
+    <p>Scegli un nick. Niente team, niente timer, solo umiliazione pubblica controllata.</p>
+    <input id="nick" placeholder="nickname">
+    <button onclick="setNick()">set nick</button>
+    <span id="nickStatus"></span>
+  </section>
+
+  <section class="submitter">
+    <div>
+      <h2>Flag submitter</h2>
+      <input id="flagInput" placeholder="PHCCCV{...}">
+      <button onclick="submitFlag()">submit flag</button>
+      <pre id="submitOut"></pre>
+    </div>
+    <div>
+      <h2>Scoreboard</h2>
+      <button onclick="loadScoreboard()">refresh</button>
+      <table id="scoreboard">
+        <thead><tr><th>#</th><th>Nick</th><th>Score</th><th>Solved</th><th>Last solve</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="warning">
+    <h2>Regole</h2>
+    <p>CTF da festa, non bersaglio reale. Niente scanning aggressivo, niente exploit al server. Tutto quello che serve è nel sito.</p>
+    <p>Formato flag: <code>PHCCCV{qualcosa}</code></p>
+  </section>
+
+  <section class="grid">
+    <article class="card easy"><h3>Level 1 — View Source Therapy</h3><p>La prima flag è dove Internet teneva i segreti prima dei framework obesi.</p><code>Hint: Ctrl+U / View Source</code></article>
+    <article class="card easy"><h3>Level 2 — Console Confessionale</h3><p>Apri la console. Non morde. Al massimo giudica.</p><button onclick="consoleRitual()">sudo confess</button></article>
+    <article class="card medium"><h3>Level 3 — Robots Obey</h3><p>I robot rispettano le regole. Gli hacker leggono le note.</p><code>/robots.txt</code></article>
+    <article class="card medium"><h3>Level 4 — Fake Crypto</h3><p>Blob sospetto. Se lo chiami crittografia, offri da bere.</p><code id="blob">UEhDQ0NWe2Jhc2U2NF9pc19ub3RfY3J5cHRvX2Jyb30=</code></article>
+    <article class="card medium"><h3>Level 5 — Network Tab</h3><p>Il frontend mente. Le request invece parlano troppo.</p><button onclick="checkStatus()">GET /api/status.php</button><pre id="statusOut"></pre></article>
+    <article class="card hard"><h3>Level 6 — Headers Piccanti</h3><p>Non tutto arriva nel body. Alcune cose stanno sopra.</p><code>/api/headers.php</code></article>
+    <article class="card hard"><h3>Level 7 — Eval Demoniaco</h3><p>Reversea lo script. Evocare demoni JS è sconsigliato ma educativo.</p><code>assets/ritual.js</code></article>
+    <article class="card hard"><h3>Level 8 — Git Leak Cosplay</h3><p>Repo leak finto, dolore vero.</p><code>/dont-open-this/HEAD</code></article>
+    <article class="card insane"><h3>Level 9 — SQL-ish Party Trick</h3><p>Login admin finto. Injection finta. Vergogna reale.</p><form onsubmit="return login(event)"><input id="username" placeholder="username"><input id="password" placeholder="password" type="password"><button>login</button></form><pre id="loginOut"></pre></article>
+    <article class="card final"><h3>Level 10 — Final Boss: Tesla Oracle</h3><p>Leggi, inverti, capisci. Hint: la bobina parla al contrario.</p><p>Seed: <code>PHCCCV2026</code></p><code>/api/oracle.php</code></article>
+  
+    <article class="card final">
+      <h3>Level 11 — BONUS: The Coil Remembers</h3>
+      <p>Questo non è più un giochino da browser. Qui servono occhio, encoding, hashing e uno scriptino. La bobina ricorda, ma parla cifrato.</p>
+      <p><code>/api/level11.php</code> · <code>assets/coil.dat</code> · <code>assets/style.css</code> · <code>assets/ritual.js</code></p>
+      <p class="bad">Difficoltà: estremamente fastidiosa anche da sobri.</p>
+    </article>
+  
+    <article class="card final">
+      <h3>Level 12 — ULTRA BONUS: Black Coil VM</h3>
+      <p>Se la 11 è durata cinque minuti, questa è la risposta. Non cercare la flag: non è in chiaro. Devi reverseare una VM custom, recuperare un seed, derivare una chiave e decifrare un payload AES-GCM.</p>
+      <p><code>/api/level12.php</code> · <code>assets/blackcoil.vm</code> · <code>assets/blackcoil.js</code> · <code>assets/blackcoil.enc.json</code></p>
+      <input id="blackcoilSeed" placeholder="recovered seed">
+      <button onclick="blackCoilCheck()">test seed locally</button>
+      <pre id="blackcoilOut"></pre>
+      <p class="bad">Difficoltà: se la risolvi durante l'antipasto, ti tolgo il Wi‑Fi.</p>
+    </article>
+  
+    <article class="card final">
+      <h3>Level 13 — NO AI ALLOWED: Meatspace Oracle</h3>
+      <p>Questa è pensata per rompere il “copio tutto dentro un’AI e aspetto”. È live, nick-bound, session-bound, nonce-bound, scade rapidamente e cambia a ogni round.</p>
+      <p><code>/api/level13.php</code> · niente flag in chiaro · niente risposta riutilizzabile</p>
+      <button onclick="noAiStart()">start live challenge</button>
+      <input id="noaiResult" placeholder="answer-proof">
+      <button onclick="noAiSubmit()">submit live result</button>
+      <pre id="noaiOut"></pre>
+      <p class="bad">Nota: non è impossibile con AI, ma non è risolvibile offline solo incollando i sorgenti. Serve interazione live e una risposta fresca.</p>
+    </article>
+  
+    <article class="card final">
+      <h3>Level 14 — Cisco NetOps Shell</h3>
+      <p>Finalmente una challenge da rete: due apparati Cisco-ish, <code>EDGE-1</code> e <code>CORE-1</code>. Da EDGE-1 non si raggiunge <code>10.66.6.2</code>: diagnostica, configura, verifica.</p>
+      <div class="cisco-shell">
+        <pre id="ciscoOut"></pre>
+        <div class="cisco-row">
+          <input id="ciscoCmd" placeholder="show ip interface brief" onkeydown="if(event.key==='Enter') l14SubmitCommand()">
+          <button onclick="l14SubmitCommand()">send</button>
+        </div>
+      </div>
+      <p>Quando funziona, esegui <code>check</code>.</p>
+    </article>
+  
+    <article class="card final">
+      <h3>Level 15 — VXLAN EVPN Multisite Hangover</h3>
+      <p>Challenge Nexus-ish più cattiva: VXLAN EVPN multisite tra DC1 e DC2. VLAN 10 / VNI 20010 non funziona end-to-end: devi diagnosticare BGP EVPN, NVE, L2RIB, route-target e configurazione VNI.</p>
+      <div class="vxlan-shell">
+        <pre id="vxlanOut"></pre>
+        <div class="vxlan-row">
+          <input id="vxlanCmd" placeholder="show bgp l2vpn evpn route-type 2" onkeydown="if(event.key==='Enter') v15SubmitCommand()">
+          <button onclick="v15SubmitCommand()">send</button>
+        </div>
+      </div>
+      <p>Obiettivo: <code>ping tenant 89.40.227.20</code> deve funzionare da <code>DC1-BGW1</code>. Poi esegui <code>check</code>.</p>
+    </article>
+  </section>
+
+  <section class="oscilloscope"><div class="screen"><div class="trace"></div><p>&gt; SCOREBOARD: ONLINE</p><p>&gt; COIL RESONANCE: suspiciously delicious</p><p>&gt; FOOD MODE: OVERCLOCKED</p></div></section>
+
+  <footer><span>phcccv2026@local:~$ submit --flag PHCCCV{...}</span><span class="blink">█</span></footer>
+</main>
+
+<script>
+const STORAGE_KEY = "phcccv2026_nick";
+
+function currentNick() {
+  return localStorage.getItem(STORAGE_KEY) || "";
+}
+
+function setNick() {
+  const n = document.getElementById("nick").value.trim();
+  const out = document.getElementById("nickStatus");
+  if (!/^[a-zA-Z0-9_\-]{2,24}$/.test(n)) {
+    out.textContent = " Nick non valido. Usa 2-24 caratteri: lettere, numeri, _ -";
+    out.className = "bad";
+    return;
+  }
+  localStorage.setItem(STORAGE_KEY, n);
+  out.textContent = " Player attivo: " + n;
+  out.className = "ok";
+  loadScoreboard();
+}
+
+async function submitFlag() {
+  const nick = currentNick();
+  const flag = document.getElementById("flagInput").value.trim();
+  const out = document.getElementById("submitOut");
+  if (!nick) {
+    out.textContent = "Prima scegli un nick, genio.";
+    out.className = "bad";
+    return;
+  }
+  const fd = new FormData();
+  fd.append("nick", nick);
+  fd.append("flag", flag);
+  const r = await fetch("api/submit.php", { method: "POST", body: fd });
+  const j = await r.json();
+  out.textContent = j.message + (j.score !== undefined ? "\nScore: " + j.score : "");
+  out.className = j.ok ? "ok" : "bad";
+  if (j.ok) document.getElementById("flagInput").value = "";
+  loadScoreboard();
+}
+
+async function loadScoreboard() {
+  const r = await fetch("api/scoreboard.php?cb=" + Date.now());
+  const j = await r.json();
+  const tbody = document.querySelector("#scoreboard tbody");
+  tbody.innerHTML = "";
+  j.players.forEach((p, idx) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${idx+1}</td><td>${escapeHtml(p.nick)}</td><td>${p.score}</td><td>${p.solved_count}/15</td><td>${p.last_solve || "-"}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function consoleRitual() {
+  console.log("%cLEVEL 2 FLAG: PHCCCV{console_is_the_new_confessional}", "color:#00ff78;font-size:18px");
+  console.log("Nota liturgica: F12 è il confessionale dei browser.");
+}
+
+async function checkStatus() {
+  const r = await fetch("api/status.php?cache_buster=" + Date.now());
+  const j = await r.json();
+  document.getElementById("statusOut").textContent = JSON.stringify(j, null, 2);
+}
+
+async function login(e) {
+  e.preventDefault();
+  const u = document.getElementById("username").value;
+  const out = document.getElementById("loginOut");
+  if (u === "admin'--" || u === "admin' OR '1'='1'--") {
+    out.textContent = "Welcome admin. LEVEL 9 FLAG: PHCCCV{classic_injection_party_trick}";
+  } else {
+    out.textContent = "ACCESS DENIED. Hint: classico trucco da corso security del 2003.";
+  }
+  return false;
+}
+
+window.PHCCCV = {
+  suspiciousBlob: "UEhDQ0NWe2Jhc2U2NF9pc19ub3RfY3J5cHRvX2Jyb30=",
+  finalHint: "La flag finale è servita dall'oracolo, ma prima devi capire la gag del reverse."
+};
+console.log("PHCCCV2026 boot complete.");
+console.log("LEVEL 4: atob(window.PHCCCV.suspiciousBlob)");
+
+document.getElementById("nick").value = currentNick();
+if (currentNick()) {
+  document.getElementById("nickStatus").textContent = " Player attivo: " + currentNick();
+  document.getElementById("nickStatus").className = "ok";
+}
+loadScoreboard();
+setInterval(loadScoreboard, 10000);
+</script>
+<script src="assets/ritual.js"></script>
+<script src="assets/blackcoil.js"></script>
+<script src="assets/noai.js"></script>
+<script src="assets/netops.js"></script>
+<script src="assets/vxlan15.js"></script>
+</body>
+</html>

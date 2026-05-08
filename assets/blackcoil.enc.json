@@ -1,0 +1,10 @@
+{
+  "version": 12,
+  "name": "BLACK COIL VM",
+  "cipher": "AES-256-GCM",
+  "kdf": "SHA256('black-coil:' + recovered_seed)",
+  "aad": "UEhDQ0NWMjAyNi1MMTItQkxBQ0stQ09JTA==",
+  "nonce": "yp85ojsYHGWtVeOF",
+  "ciphertext": "ko1DsD3T5OJGoUSLVkX9MR+keSIH01dDouTVZeAauRdSe2p4MTjHalO9GooTKN00JLi346dBBIGysxYa",
+  "warning": "No flag in clear. Reverse the VM, recover the seed, derive the key, decrypt."
+}

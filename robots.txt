@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin-panel/
+Disallow: /dont-open-this/
+# LEVEL 3 FLAG: PHCCCV{robots_obey_hackers_read}
+# Nota: se hai aperto questo file, i robot sono più educati di te.
